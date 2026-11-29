@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WinTune Script Builder | Gerador de Otimização Windows</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div class="brand">
+        <span class="brand-badge">PS1</span>
+        <div>
+          <h1>WinTune Script Builder</h1>
+          <p>Gerador modular de scripts PowerShell para otimização e debloat do Windows</p>
+        </div>
+      </div>
+      <div class="presets">
+        <span class="presets-label">Perfis Rápidos:</span>
+        <button class="btn btn-preset" data-preset="gaming">🎮 Modo Competitivo</button>
+        <button class="btn btn-preset" data-preset="work">💼 Minimalista / Trabalho</button>
+        <button class="btn btn-ghost" data-preset="clear">Limpar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <!-- Coluna Esquerda: Seleção de Otimizações -->
+    <section class="tweaks-panel">
+      <div class="panel-header">
+        <h2>Módulos de Otimização</h2>
+        <span id="selected-count" class="counter-badge">0 selecionados</span>
+      </div>
+
+      <div class="safety-box">
+        <label class="checkbox-card safety-card">
+          <input type="checkbox" id="restore-point" checked />
+          <div class="checkbox-info">
+            <strong>Criar Ponto de Restauração antes de aplicar (Recomendado)</strong>
+            <span>Garante reversão segura caso deseje desfazer alterações no Registro.</span>
+          </div>
+        </label>
+      </div>
+
+      <div id="categories-container" class="categories-list">
+        <!-- Renderizado dinamicamente pelo script.js -->
+      </div>
+    </section>
+
+    <!-- Coluna Direita: Preview do Script PowerShell -->
+    <aside class="terminal-panel">
+      <div class="terminal-header">
+        <div class="window-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <span class="terminal-title">otimizacao-windows.ps1</span>
+        <div class="terminal-actions">
+          <button id="copy-btn" class="btn btn-sm btn-secondary">Copiar</button>
+          <button id="download-btn" class="btn btn-sm btn-primary">Baixar .ps1</button>
+        </div>
+      </div>
+      <pre class="code-output"><code id="script-preview"></code></pre>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast">Ação concluída!</div>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
